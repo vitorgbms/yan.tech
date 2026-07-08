@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Meta tags essenciais -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Título da página -->
+    <title>INNOVATECH - Catálogo de Eletrônicos</title>
+    
+    <!-- Google Fonts: Inter (pesos 300, 400, 600) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Folha de estilos principal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ============================================
+         HEADER FIXO
+         ============================================ -->
+    <header class="header">
+        <!-- Logo da loja -->
+        <a href="#" class="header__logo">INNOVA<span>TECH</span></a>
+        
+        <!-- Navegação principal -->
+        <nav class="header__nav">
+            <a href="#destaques">Destaques</a>
+            <a href="#categorias">Categorias</a>
+            <a href="#catalogo">Catálogo</a>
+            <a href="#depoimentos">Depoimentos</a>
+            <!-- Ícone WhatsApp no header (à direita) -->
+            <a href="https://wa.me/5511939018023?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20produtos." 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="header__whatsapp" 
+               title="Fale conosco no WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </nav>
+    </header>
+
+    <!-- ============================================
+         BANNER PRINCIPAL (HERO)
+         ============================================ -->
+    <section class="hero" id="inicio">
+        <div class="hero__conteudo">
+            <!-- Título principal com destaque roxo -->
+            <h1 class="hero__titulo">Tecnologia de <span>Ponta</span><br>ao Seu Alcance</h1>
+            
+            <!-- Subtítulo descritivo -->
+            <p class="hero__subtitulo">
+                Descubra os melhores acessórios e eletrônicos com preços imbatíveis. 
+                Qualidade garantida e atendimento personalizado via WhatsApp.
+            </p>
+            
+            <!-- Botão de ação principal -->
+            <a href="#catalogo" class="hero__botao">
+                <i class="fas fa-shopping-bag"></i> Ver Catálogo
+            </a>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SEÇÃO: PRODUTOS EM DESTAQUE
+         ============================================ -->
+    <section class="secao" id="destaques">
+        <!-- Título da seção -->
+        <h2 class="secao__titulo">Produtos em Destaque</h2>
+        <p class="secao__subtitulo">Os mais vendidos da nossa loja</p>
+        <div class="separador"></div>
+        
+        <!-- Grid de produtos em destaque (4 colunas desktop) -->
+        <div class="produtos-grid" id="produtos-destaque">
+            <!-- Produtos renderizados via JavaScript -->
+        </div>
+    </section>
+
+    <!-- ============================================
+         SEÇÃO: CATEGORIAS
+         ============================================ -->
+    <section class="secao" id="categorias">
+        <!-- Título da seção -->
+        <h2 class="secao__titulo">Categorias</h2>
+        <p class="secao__subtitulo">Encontre exatamente o que você precisa</p>
+        <div class="separador"></div>
+        
+        <!-- Grid de categorias (4 cards clicáveis) -->
+        <div class="categorias-grid">
+            <!-- Categoria: Smartwatches -->
+            <div class="categoria-card fade-in" data-categoria="smartwatches">
+                <div class="categoria-card__icone">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3 class="categoria-card__nome">Smartwatches</h3>
+                <p class="categoria-card__descricao">Relógios inteligentes com tecnologia de ponta</p>
+            </div>
+            
+            <!-- Categoria: Áudio -->
+            <div class="categoria-card fade-in" data-categoria="audio">
+                <div class="categoria-card__icone">
+                    <i class="fas fa-headphones"></i>
+                </div>
+                <h3 class="categoria-card__nome">Áudio</h3>
+                <p class="categoria-card__descricao">Fones e acessórios de alta qualidade</p>
+            </div>
+            
+            <!-- Categoria: Carregadores -->
+            <div class="categoria-card fade-in" data-categoria="carregadores">
+                <div class="categoria-card__icone">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="categoria-card__nome">Carregadores</h3>
+                <p class="categoria-card__descricao">Carregamento rápido e seguro</p>
+            </div>
+            
+            <!-- Categoria: Powerbanks -->
+            <div class="categoria-card fade-in" data-categoria="powerbanks">
+                <div class="categoria-card__icone">
+                    <i class="fas fa-battery-full"></i>
+                </div>
+                <h3 class="categoria-card__nome">Powerbanks</h3>
+                <p class="categoria-card__descricao">Energia portátil para qualquer lugar</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SEÇÃO: CATÁLOGO COMPLETO COM FILTROS
+         ============================================ -->
+    <section class="secao" id="catalogo">
+        <!-- Título da seção -->
+        <h2 class="secao__titulo">Catálogo Completo</h2>
+        <p class="secao__subtitulo">Todos os nossos produtos disponíveis</p>
+        <div class="separador"></div>
+        
+        <!-- Botões de filtro por categoria -->
+        <div class="filtros">
+            <button class="filtro-botao ativo" data-filtro="todos">Todos</button>
+            <button class="filtro-botao" data-filtro="smartwatches">Smartwatches</button>
+            <button class="filtro-botao" data-filtro="audio">Áudio</button>
+            <button class="filtro-botao" data-filtro="carregadores">Carregadores</button>
+            <button class="filtro-botao" data-filtro="powerbanks">Powerbanks</button>
+        </div>
+        
+        <!-- Grid do catálogo completo -->
+        <div class="produtos-grid" id="catalogo-completo">
+            <!-- Produtos renderizados via JavaScript -->
+        </div>
+    </section>
+
+    <!-- ============================================
+         SEÇÃO: DEPOIMENTOS
+         ============================================ -->
+    <section class="secao" id="depoimentos">
+        <!-- Título da seção -->
+        <h2 class="secao__titulo">O Que Nossos Clientes Dizem</h2>
+        <p class="secao__subtitulo">Feedback real de quem já comprou conosco</p>
+        <div class="separador"></div>
+        
+        <!-- Grid de depoimentos (3 cards) -->
+        <div class="depoimentos-grid">
+            <!-- Depoimento 1 -->
+            <div class="depoimento-card fade-in">
+                <!-- Estrelas de avaliação -->
+                <div class="depoimento-card__estrelas">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <!-- Texto do depoimento -->
+                <p class="depoimento-card__texto">
+                    "Comprei o Smartwatch N10 Ultra 2 e superou todas as minhas expectativas! 
+                    A tela AMOLED é incrível e a bateria dura muito. Atendimento via WhatsApp 
+                    foi super rápido e atencioso."
+                </p>
+                <!-- Autor do depoimento -->
+                <div class="depoimento-card__autor">
+                    <div class="depoimento-card__avatar">RM</div>
+                    <div class="depoimento-card__info">
+                        <h4>Rafael Mendes</h4>
+                        <span>Cliente verificado</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Depoimento 2 -->
+            <div class="depoimento-card fade-in">
+                <div class="depoimento-card__estrelas">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="depoimento-card__texto">
+                    "Os AirPods têm uma qualidade de som absurda pelo preço! Conectou 
+                    perfeitamente com meu iPhone e Android. O estojo de carregamento é 
+                    muito prático. Super recomendo a INNOVATECH!"
+                </p>
+                <div class="depoimento-card__autor">
+                    <div class="depoimento-card__avatar">AS</div>
+                    <div class="depoimento-card__info">
+                        <h4>Amanda Silva</h4>
+                        <span>Cliente verificada</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Depoimento 3 -->
+            <div class="depoimento-card fade-in">
+                <div class="depoimento-card__estrelas">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="depoimento-card__texto">
+                    "O carregador por indução é sensacional! Design lindo e carrega meu 
+                    iPhone super rápido. A equipe da INNOVATECH me ajudou a escolher o 
+                    modelo certo pelo WhatsApp. Excelente experiência!"
+                </p>
+                <div class="depoimento-card__autor">
+                    <div class="depoimento-card__avatar">LC</div>
+                    <div class="depoimento-card__info">
+                        <h4>Lucas Costa</h4>
+                        <span>Cliente verificado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         RODAPÉ (FOOTER)
+         ============================================ -->
+    <footer class="footer">
+        <div class="footer__grid">
+            <!-- Coluna 1: Sobre a loja -->
+            <div class="footer__coluna">
+                <h3>INNOVATECH</h3>
+                <p>Sua loja de eletrônicos e acessórios com os melhores preços do mercado. 
+                   Qualidade garantida e atendimento personalizado.</p>
+            </div>
+            
+            <!-- Coluna 2: Links rápidos -->
+            <div class="footer__coluna">
+                <h3>Links Rápidos</h3>
+                <a href="#inicio">Início</a>
+                <a href="#destaques">Destaques</a>
+                <a href="#categorias">Categorias</a>
+                <a href="#catalogo">Catálogo</a>
+                <a href="#depoimentos">Depoimentos</a>
+            </div>
+            
+            <!-- Coluna 3: Contato -->
+            <div class="footer__coluna">
+                <h3>Contato</h3>
+                <p><i class="fab fa-whatsapp" style="color: #25D366; margin-right: 8px;"></i>(11) 93901-8023</p>
+                <a href="https://wa.me/5511939018023?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20produtos." 
+                   target="_blank" 
+                   rel="noopener noreferrer">
+                    Fale conosco no WhatsApp
+                </a>
+            </div>
+        </div>
+        
+        <!-- Créditos do rodapé -->
+        <div class="footer__bottom">
+            <p>&copy; 2026 INNOVATECH - Todos os direitos reservados</p>
+            <p style="margin-top: 8px;">Catálogo desenvolvido por <strong>Vitor Gabriel</strong></p>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         BOLHA FLUTUANTE WHATSAPP
+         ============================================ -->
+    <!-- Bolha verde no canto inferior direito -->
+    <a href="https://wa.me/5511939018023?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20produtos%20da%20INNOVATECH." 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       class="whatsapp-flutuante" 
+       title="Fale conosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Arquivo JavaScript (carregado ao final para melhor performance) -->
+    <script src="script.js"></script>
+    
+</body>
+</html>

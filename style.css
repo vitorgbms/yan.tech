@@ -1,0 +1,686 @@
+/* ============================================
+   INNOVATECH - Catálogo de Eletrônicos
+   Arquivo: style.css
+   Descrição: Estilos globais com tema escuro premium roxo
+   ============================================ */
+
+/* === RESET E CONFIGURAÇÕES GLOBAIS === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fonte Inter do Google Fonts */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0A0A0A;
+    color: #FFFFFF;
+    line-height: 1.6;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* === VARIÁVEIS CSS === */
+:root {
+    --cor-primaria: #5A189A;
+    --cor-fundo: #0A0A0A;
+    --cor-card: #1A1A1A;
+    --cor-borda: #2A2A2A;
+    --cor-texto: #FFFFFF;
+    --cor-texto-secundario: #B0B0B0;
+    --cor-whatsapp: #25D366;
+    --cor-preco: #5A189A;
+    --transicao: 0.3s ease;
+}
+
+/* === SCROLLBAR PERSONALIZADA === */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--cor-fundo);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--cor-primaria);
+    border-radius: 4px;
+}
+
+/* === HEADER FIXO === */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    transition: background var(--transicao), padding var(--transicao);
+}
+
+/* Header ao fazer scroll - escurece */
+.header.scrolled {
+    background: rgba(10, 10, 10, 0.95);
+    padding: 15px 40px;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+/* Logo da loja */
+.header__logo {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--cor-texto);
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+/* Destaque roxo no logo */
+.header__logo span {
+    color: var(--cor-primaria);
+}
+
+/* Navegação do header */
+.header__nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+/* Links de navegação */
+.header__nav a {
+    color: var(--cor-texto-secundario);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    transition: color var(--transicao);
+}
+
+.header__nav a:hover {
+    color: var(--cor-texto);
+}
+
+/* Ícone WhatsApp no header */
+.header__whatsapp {
+    color: var(--cor-whatsapp);
+    font-size: 22px;
+    text-decoration: none;
+    transition: transform var(--transicao);
+}
+
+.header__whatsapp:hover {
+    transform: scale(1.15);
+}
+
+/* === BANNER PRINCIPAL (HERO) === */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, #0A0A0A 0%, #1a0533 50%, #5A189A 100%);
+    padding: 120px 40px 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efeito de brilho sutil no banner */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(90, 24, 154, 0.15) 0%, transparent 50%);
+    animation: rotacaoBrilho 20s linear infinite;
+}
+
+@keyframes rotacaoBrilho {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.hero__conteudo {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+
+.hero__titulo {
+    font-size: 56px;
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero__titulo span {
+    color: var(--cor-primaria);
+}
+
+.hero__subtitulo {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Botão principal do banner */
+.hero__botao {
+    display: inline-block;
+    padding: 16px 40px;
+    background: var(--cor-primaria);
+    color: var(--cor-texto);
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.hero__botao:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(90, 24, 154, 0.4);
+}
+
+/* === SEÇÕES GLOBAIS === */
+.secao {
+    padding: 100px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.secao__titulo {
+    font-size: 28px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.secao__subtitulo {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--cor-texto-secundario);
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+/* === GRID DE PRODUTOS (4 colunas desktop) === */
+.produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+/* === CARD DE PRODUTO === */
+.produto-card {
+    background: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: 25px;
+    transition: transform var(--transicao), border-color var(--transicao), box-shadow var(--transicao);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.produto-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--cor-primaria);
+    box-shadow: 0 10px 40px rgba(90, 24, 154, 0.15);
+}
+
+/* Selo (Apple, MagSafe, etc.) */
+.produto-card__selo {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--cor-primaria);
+    color: var(--cor-texto);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Container da imagem do produto */
+.produto-card__imagem {
+    width: 100%;
+    height: 200px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    background: #111111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.produto-card__imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transicao);
+}
+
+/* Zoom sutil na imagem ao passar o mouse no card */
+.produto-card:hover .produto-card__imagem img {
+    transform: scale(1.05);
+}
+
+/* Nome do produto */
+.produto-card__nome {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--cor-texto);
+}
+
+/* Preço do produto */
+.produto-card__preco {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--cor-preco);
+    margin-bottom: 15px;
+}
+
+/* Lista de especificações */
+.produto-card__specs {
+    list-style: none;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.produto-card__specs li {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--cor-texto-secundario);
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(42, 42, 42, 0.5);
+}
+
+.produto-card__specs li:last-child {
+    border-bottom: none;
+}
+
+.produto-card__specs li i {
+    color: var(--cor-primaria);
+    margin-right: 8px;
+    font-size: 11px;
+}
+
+/* Botão Comprar do produto */
+.produto-card__botao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px;
+    background: var(--cor-whatsapp);
+    color: var(--cor-texto);
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.produto-card__botao:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
+}
+
+/* === GALERIA DE CORES INTERATIVA === */
+/* Container das bolinhas de cor abaixo da imagem principal */
+.galeria-cores {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding: 8px 0;
+}
+
+/* Cada bolinha circular de cor */
+.cor-bolinha {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--cor-borda); /* Borda cinza quando inativa */
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform var(--transicao), border-color var(--transicao);
+}
+
+/* Bolinha da cor ativa com borda roxa */
+.cor-bolinha.ativa {
+    border-color: var(--cor-primaria);
+}
+
+/* Efeito hover: aumenta levemente a bolinha */
+.cor-bolinha:hover {
+    transform: scale(1.1);
+}
+
+/* Imagem dentro da bolinha */
+.cor-bolinha img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* === SEÇÃO CATEGORIAS === */
+.categorias-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.categoria-card {
+    background: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: 35px 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform var(--transicao), border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.categoria-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--cor-primaria);
+    box-shadow: 0 10px 40px rgba(90, 24, 154, 0.15);
+}
+
+.categoria-card__icone {
+    font-size: 36px;
+    color: var(--cor-primaria);
+    margin-bottom: 15px;
+}
+
+.categoria-card__nome {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.categoria-card__descricao {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--cor-texto-secundario);
+}
+
+/* === FILTROS DO CATÁLOGO === */
+.filtros {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.filtro-botao {
+    padding: 10px 24px;
+    background: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    color: var(--cor-texto-secundario);
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+    transition: all var(--transicao);
+}
+
+.filtro-botao:hover,
+.filtro-botao.ativo {
+    background: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+    color: var(--cor-texto);
+}
+
+/* === DEPOIMENTOS === */
+.depoimentos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.depoimento-card {
+    background: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.depoimento-card__estrelas {
+    color: #FFD700;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.depoimento-card__texto {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--cor-texto-secundario);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.depoimento-card__autor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.depoimento-card__avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--cor-primaria);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.depoimento-card__info h4 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.depoimento-card__info span {
+    font-size: 12px;
+    color: var(--cor-texto-secundario);
+}
+
+/* === RODAPÉ === */
+.footer {
+    background: var(--cor-card);
+    border-top: 1px solid var(--cor-borda);
+    padding: 60px 40px 30px;
+}
+
+.footer__grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer__coluna h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.footer__coluna p,
+.footer__coluna a {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--cor-texto-secundario);
+    text-decoration: none;
+    line-height: 2;
+    display: block;
+    transition: color var(--transicao);
+}
+
+.footer__coluna a:hover {
+    color: var(--cor-primaria);
+}
+
+.footer__bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid var(--cor-borda);
+    font-size: 13px;
+    color: var(--cor-texto-secundario);
+}
+
+/* === BOLHA FLUTUANTE WHATSAPP === */
+.whatsapp-flutuante {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 9999;
+    width: 60px;
+    height: 60px;
+    background: var(--cor-whatsapp);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 30px;
+    text-decoration: none;
+    box-shadow: 0 5px 25px rgba(37, 211, 102, 0.4);
+    animation: pulse 2s infinite;
+    transition: transform var(--transicao);
+}
+
+.whatsapp-flutuante:hover {
+    transform: scale(1.1);
+}
+
+/* Animação pulse da bolha WhatsApp */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+    }
+    70% {
+        box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+}
+
+/* === ANIMAÇÕES FADE-IN (Intersection Observer) === */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* === SEPARADOR VISUAL === */
+.separador {
+    width: 60px;
+    height: 3px;
+    background: var(--cor-primaria);
+    margin: 0 auto 60px;
+    border-radius: 2px;
+}
+
+/* === RESPONSIVIDADE === */
+
+/* Tablet: 2 colunas */
+@media (max-width: 1024px) {
+    .produtos-grid,
+    .categorias-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .depoimentos-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero__titulo {
+        font-size: 40px;
+    }
+
+    .header {
+        padding: 15px 20px;
+    }
+
+    .secao {
+        padding: 80px 20px;
+    }
+}
+
+/* Mobile: 1 coluna */
+@media (max-width: 768px) {
+    .produtos-grid,
+    .categorias-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .depoimentos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero__titulo {
+        font-size: 32px;
+    }
+
+    .hero__subtitulo {
+        font-size: 16px;
+    }
+
+    .header__nav {
+        gap: 15px;
+    }
+
+    .header__nav a:not(.header__whatsapp) {
+        display: none;
+    }
+
+    .secao {
+        padding: 60px 15px;
+    }
+
+    .filtros {
+        gap: 8px;
+    }
+
+    .filtro-botao {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+}
